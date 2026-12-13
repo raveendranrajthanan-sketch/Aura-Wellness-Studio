@@ -202,8 +202,8 @@ The actual development prompts, decisions and verification notes are documented 
 
 ## Project Links
 
-- **GitHub Repository:** YOUR_GITHUB_REPOSITORY_URL
-- **Live Website:** YOUR_DEPLOYED_WEBSITE_URL
+- **GitHub Repository:** https://github.com/raveendranrajthanan-sketch/Aura-Wellness-Studio?utm_source=chatgpt.com
+- **Live Website:** https://aura-wellness-studio-6fe9l4f7-adada17.vercel.app.
 
 ## Developer
 
