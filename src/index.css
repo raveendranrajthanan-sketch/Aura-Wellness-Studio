@@ -585,52 +585,61 @@ p {
 .closing-cta {
   background: var(--green);
   color: white;
-  padding: 45px 0;
+  padding: 24px 0 28px;
   overflow: hidden;
 }
 
 .closing-inner {
   display: flex;
-  flex-direction: column;
-  gap: 32px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
 }
 
+/* The heading, social icons and button share one desktop row */
 .closing-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 35px;
+  display: contents;
+}
+
+.closing-content > div {
+  order: 1;
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .closing-content h2 {
-  margin-bottom: 0;
+  margin: 7px 0 0;
+  line-height: 1.06;
+  font-size: clamp(34px, 3.6vw, 50px);
 }
 
-.closing-content h2 em {
-  color: #e3b895;
-}
+.closing-content h2 em,
 
-/* SOCIAL ICON ROW - DESKTOP */
+/* SOCIAL ICONS - CENTERED BETWEEN HEADING AND BUTTON */
 
 .closing-socials {
+  order: 2;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 20px;
-  width: 100%;
-  margin: 0 auto;
+  flex: 0 0 auto;
+  gap: 13px;
+  width: auto;
+  margin: 0;
 }
 
 .social-3d {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   color: #f4e9dc;
   background: linear-gradient(145deg, #28574c, #102f29);
   border: 1px solid rgba(227, 184, 149, 0.55);
-  border-radius: 13px;
+  border-radius: 12px;
   box-shadow:
     0 8px 15px rgba(0, 0, 0, 0.22),
     inset 0 1px 2px rgba(255,255,255,0.15);
@@ -652,8 +661,8 @@ p {
 }
 
 .social-3d svg {
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
 }
 
 .social-3d:hover {
@@ -677,17 +686,21 @@ p {
   }
 }
 
-/* CTA BUTTON */
+/* CTA BUTTON - RIGHT SIDE */
 
 .closing-content > .button {
+  order: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  min-height: 54px;
-  padding: 16px 26px;
+  width: auto;
+  min-width: 220px;
+  min-height: 52px;
+  padding: 14px 22px;
   white-space: nowrap;
   border-radius: 3px;
+  line-height: 1.3;
   transition: all 0.3s ease;
 }
 
@@ -696,57 +709,96 @@ p {
   box-shadow: 0 10px 22px rgba(0,0,0,0.16);
 }
 
-/* MOBILE - VERTICAL SOCIAL ICONS ON RIGHT */
+/* TABLET - KEEP THE CTA COMPACT */
 
-@media (max-width: 767px) {
-  .closing-cta {
-    padding: 45px 0;
+@media (min-width: 768px) and (max-width: 1023px) {
+  .closing-inner {
+    gap: 18px;
   }
 
-  .closing-inner {
-    position: relative;
-    display: block;
-    min-height: 190px;
-    padding-right: 65px;
+  .closing-content h2 {
+    font-size: clamp(30px, 4vw, 40px);
   }
 
   .closing-socials {
-    position: absolute;
-    top: 0;
-    right: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
+    gap: 9px;
   }
 
   .social-3d {
     width: 39px;
     height: 39px;
-    border-radius: 11px;
   }
 
-  .social-3d svg {
-    width: 18px;
-    height: 18px;
+  .closing-content > .button {
+    min-width: 185px;
+    padding-inline: 15px;
+  }
+}
+
+/* MOBILE - SOCIAL ICONS LEFT, CONTENT BELOW */
+
+@media (max-width: 767px) {
+  .closing-cta {
+    padding: 32px 0 35px;
+  }
+
+  .closing-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 22px;
   }
 
   .closing-content {
     display: flex;
+    width: 100%;
     flex-direction: column;
     align-items: flex-start;
-    gap: 24px;
-    max-width: 100%;
+    gap: 20px;
+  }
+
+  .closing-content > div {
+    order: 0;
+    width: 100%;
+  }
+
+  .closing-socials {
+    order: 0;
+    position: static;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    gap: 11px;
+    margin: 0;
+  }
+
+  .social-3d {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .social-3d svg {
+    width: 17px;
+    height: 17px;
   }
 
   .closing-content h2 {
-    font-size: clamp(27px, 7vw, 34px);
-    line-height: 1.2;
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.12;
+    margin-top: 8px;
   }
 
   .closing-content > .button {
+    order: 0;
+    align-self: stretch;
     width: 100%;
+    min-width: 0;
     min-height: 48px;
-    padding: 13px 15px;
+    padding: 13px 16px;
   }
 }
 
@@ -759,9 +811,15 @@ p {
   }
 }
 
-.closing-inner h2 em {
-  color: #e3b895;
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .social-3d {
+    animation: none;
+    transition: none;
+  }
 }
+
 .page-hero {
   padding: 90px 0 100px;
   background:
@@ -790,9 +848,9 @@ p {
 /* ABOUT PHOTO - PREMIUM 3D ANIMATION */
 
 .about-photo {
-  height: 560px;
+  height: 360px;
   position: relative;
-  perspective: 1200px;
+  perspective: 800px;
   transform-style: preserve-3d;
   border-radius: 4px;
   isolation: isolate;
@@ -980,7 +1038,7 @@ p {
   align-items: center;
 }
 .detail-image {
-  height: 560px;
+  height: 360px;
   background: #e5e8e0;
 }
 .detail-image img {
@@ -4663,5 +4721,1652 @@ p {
 @media (max-width: 767px) {
   .about-vine-background.about-vine {
     opacity: 0.07 !important;
+  }
+}
+
+/* =====================================
+   MOBILE CLOSING CTA - CENTER ALIGNMENT
+===================================== */
+
+@media (max-width: 767px) {
+  .closing-inner {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .closing-socials {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  .closing-content {
+    align-items: center !important;
+    text-align: center !important;
+    width: 100%;
+  }
+
+  .closing-content > div {
+    width: 100%;
+    text-align: center !important;
+  }
+
+  .closing-content .eyebrow {
+    display: block;
+    text-align: center !important;
+  }
+
+  .closing-content h2 {
+    text-align: center !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .closing-content > .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* DESKTOP CTA HEADING LEFT ALIGNMENT */
+@media (min-width: 768px) {
+  .closing-content h2 {
+    text-align: left !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .closing-content h2 em {
+    display: inline;
+  }
+}
+
+/* =====================================
+   AURA FOOTER - COMPACT DESKTOP SPACING
+===================================== */
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-top: 42px !important;
+  }
+
+  .site-footer .footer-grid {
+    padding-bottom: 24px !important;
+    gap: 35px;
+  }
+
+  .site-footer .footer-grid h3 {
+    margin-top: 5px;
+    margin-bottom: 15px !important;
+  }
+
+  .site-footer .footer-grid > div:not(:first-child) {
+    gap: 10px !important;
+  }
+
+  .site-footer .footer-grid > div:last-child h3:not(:first-child) {
+    margin-top: 7px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .site-footer .footer-grid > div:last-child p {
+    margin-bottom: 0 !important;
+    line-height: 1.7;
+  }
+
+  .site-footer .footer-bottom {
+    padding: 14px 0 !important;
+  }
+}
+
+
+/* ==========================================
+   AURA - GLOBAL COMPACT SPACING SYSTEM
+   All pages | Desktop, Tablet & Mobile
+========================================== */
+
+/* GENERAL SECTION SPACING */
+
+.section-pad {
+  padding: 58px 0 !important;
+}
+
+section + section {
+  scroll-margin-top: 90px;
+}
+
+/* PAGE HERO */
+
+.page-hero {
+  padding: 55px 0 60px !important;
+}
+
+.page-hero.compact {
+  padding: 40px 0 42px !important;
+}
+
+/* KEEP HOMEPAGE MAIN HERO DESIGN */
+
+.hero {
+  min-height: 650px;
+}
+
+.hero-content {
+  min-height: 650px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  margin-bottom: 25px !important;
+  gap: 16px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0 !important;
+}
+
+/* CONTENT SPACING */
+
+.intro-grid,
+.promise-grid,
+.about-grid,
+.detail-grid,
+.contact-grid,
+.values-band-grid {
+  gap: 35px;
+}
+
+.values-band {
+  padding: 42px 0 !important;
+}
+
+.values-row {
+  gap: 14px;
+  margin: 18px 0;
+}
+
+/* TEXT SPACING */
+
+h1 {
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+h2 {
+  margin-top: 9px;
+  margin-bottom: 15px;
+}
+
+h3 {
+  margin-top: 9px;
+  margin-bottom: 9px;
+}
+
+p {
+  line-height: 1.7;
+}
+
+/* HOME PAGE */
+
+.quote-section {
+  padding: 32px 0 !important;
+}
+
+.hero-actions {
+  margin-top: 22px;
+}
+
+.hero-note {
+  margin-top: 28px;
+}
+
+/* SERVICES */
+
+.service-grid {
+  gap: 20px;
+}
+
+.related-services {
+  margin-top: 38px;
+}
+
+/* SERVICE DETAILS */
+
+.detail-image {
+  height: 460px;
+}
+
+/* BOOKING */
+
+.booking-heading {
+  margin-bottom: 18px;
+}
+
+.step-indicator {
+  margin-bottom: 20px;
+}
+
+.booking-panel,
+.booking-aside {
+  padding: 21px;
+}
+
+.form-field {
+  margin-bottom: 10px;
+}
+
+/* CONTACT */
+
+.contact-item {
+  margin: 12px 0;
+}
+
+.contact-form {
+  padding: 22px;
+}
+
+.map-embed {
+  margin-top: 30px;
+}
+
+/* LEGAL PAGES */
+
+.legal-content h2 {
+  margin: 18px 0 10px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding-top: 35px;
+  padding-bottom: 16px;
+}
+
+.site-footer .footer-main {
+  padding-bottom: 22px;
+}
+
+.site-footer .footer-bottom {
+  padding-top: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+  .section-pad {
+    padding: 48px 0 !important;
+  }
+
+  .intro-grid,
+  .promise-grid,
+  .about-grid,
+  .detail-grid,
+  .contact-grid,
+  .values-band-grid {
+    gap: 28px;
+  }
+
+  .about-photo,
+  .detail-image {
+    height: 380px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .section-pad {
+    padding: 38px 0 !important;
+  }
+
+  .page-hero {
+    padding: 42px 0 !important;
+  }
+
+  .page-hero.compact {
+    padding: 32px 0 !important;
+  }
+
+  .values-band {
+    padding: 32px 0 !important;
+  }
+
+  .intro-grid,
+  .promise-grid,
+  .about-grid,
+  .detail-grid,
+  .contact-grid,
+  .values-band-grid {
+    gap: 22px;
+  }
+
+  .about-photo,
+  .detail-image {
+    height: 300px;
+  }
+
+  .section-heading {
+    margin-bottom: 20px !important;
+  }
+
+  .quote-section {
+    padding: 28px 0 !important;
+  }
+
+  .booking-panel,
+  .booking-aside {
+    padding: 17px 14px;
+  }
+
+  .contact-form {
+    padding: 18px 15px;
+  }
+
+  .site-footer {
+    padding-top: 28px;
+    padding-bottom: 14px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* =========================================
+   SERVICES HERO - CENTERED CLEAN DESIGN
+========================================= */
+
+.service-page .services-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.service-page .services-hero-grid {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.service-page .services-hero-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.service-page .services-hero-content .eyebrow {
+  display: block;
+  text-align: center;
+}
+
+.service-page .services-hero-content h1 {
+  max-width: 850px;
+  margin: 12px auto 14px;
+  text-align: center;
+}
+
+.service-page .services-hero-content p {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* REMOVE OLD DECORATIVE VISUALS */
+
+.service-page .services-hero-visual {
+  display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .service-page .services-hero-content h1 {
+    font-size: clamp(36px, 9vw, 48px);
+  }
+
+  .service-page .services-hero-content p {
+    max-width: 95%;
+  }
+}
+
+
+/* ==========================================
+   AURA HOME HERO - COMPACT PREMIUM 3D
+========================================== */
+
+.hero {
+  min-height: 590px !important;
+  height: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  min-height: 590px !important;
+  align-items: center;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 4;
+  max-width: 610px;
+  padding: 32px 0 !important;
+}
+
+.hero-copy h1 {
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.hero-copy > p {
+  margin-bottom: 0;
+  line-height: 1.65;
+}
+
+.hero-actions {
+  margin-top: 22px !important;
+}
+
+.hero-note {
+  margin-top: 25px !important;
+}
+
+/* RIGHT SIDE - LARGE 3D ANIMATION AREA */
+
+.hero-3d-logo {
+  position: absolute;
+  top: 50%;
+  right: -3%;
+  width: min(44vw, 540px);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  z-index: 3;
+  pointer-events: none;
+
+  animation: auraHeroTravel 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* 3D LOGO */
+
+.aura-logo-3d {
+  width: 235px;
+  height: 235px;
+  transform-style: preserve-3d;
+}
+
+/* GOLD ORBIT ANIMATION */
+
+.electron-orbit {
+  transform-style: preserve-3d;
+}
+
+/* MOVE ACROSS THE RIGHT SIDE */
+
+@keyframes auraHeroTravel {
+  0%, 100% {
+    transform: translate(-5%, -50%);
+  }
+
+  25% {
+    transform: translate(7%, -56%);
+  }
+
+  50% {
+    transform: translate(13%, -48%);
+  }
+
+  75% {
+    transform: translate(3%, -43%);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+  .hero,
+  .hero-content {
+    min-height: 570px !important;
+  }
+
+  .hero-copy {
+    max-width: 55%;
+  }
+
+  .hero-3d-logo {
+    width: 40vw;
+    right: -1%;
+  }
+
+  .aura-logo-3d {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+/* MOBILE - KEEP EXISTING MOBILE DESIGN */
+
+@media (max-width: 767px) {
+  .hero,
+  .hero-content {
+    min-height: 590px !important;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+    padding: 38px 0 !important;
+  }
+
+  .hero-3d-logo {
+    display: none !important;
+    animation: none;
+  }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-logo {
+    animation: none;
+  }
+}
+
+/* AURA HERO - ENHANCED 3D LOGO */
+
+@media (min-width: 1024px) {
+  .hero-3d-logo {
+    width: 48vw;
+    right: -2%;
+  }
+
+  .aura-logo-3d {
+    width: 270px;
+    height: 270px;
+    animation: auraLogoFloat 5s ease-in-out infinite;
+  }
+
+  .electron-orbit {
+    animation-duration: 7s;
+  }
+
+  .orbit-two {
+    animation-duration: 9s;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes auraLogoFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate3d(18px, -14px, 20px) scale(1.03);
+  }
+
+  50% {
+    transform: translate3d(28px, 8px, 10px) scale(1.05);
+  }
+
+  75% {
+    transform: translate3d(-12px, 16px, 0) scale(1.02);
+  }
+}
+
+
+/* ==========================================
+   AURA HOME HERO - MOBILE FINAL REFINEMENT
+========================================== */
+
+@media (max-width: 767px) {
+
+  .hero {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .hero-content {
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex;
+    align-items: center;
+    padding-top: 55px !important;
+    padding-bottom: 105px !important;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 !important;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(38px, 10vw, 48px) !important;
+    line-height: 1.08 !important;
+    margin: 10px 0 14px !important;
+  }
+
+  .hero-copy > p {
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px !important;
+  }
+
+  .hero-actions .button {
+    min-height: 44px;
+    padding: 12px 15px;
+    font-size: 11px;
+  }
+
+  .hero-note {
+    margin-top: 18px !important;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .hero-3d-logo {
+    display: none !important;
+  }
+
+  .hero-stamp {
+    width: 76px;
+    height: 76px;
+    right: 22px;
+    bottom: 15px;
+  }
+
+  .hero-stamp strong {
+    font-size: 15px;
+  }
+
+  .hero-stamp span {
+    font-size: 5px;
+  }
+}
+
+
+/* ==========================================
+   AURA HERO - MOBILE CENTERED & COMPACT
+========================================== */
+
+@media (max-width: 767px) {
+
+  .hero {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .hero-content {
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 38px 20px 100px !important;
+    text-align: center;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 !important;
+    text-align: center;
+  }
+
+  .hero-copy .eyebrow {
+    display: block;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(36px, 10vw, 46px) !important;
+    line-height: 1.08 !important;
+    margin: 8px auto 12px !important;
+    text-align: center;
+  }
+
+  .hero-copy > p {
+    max-width: 100%;
+    margin: 0 auto;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    text-align: center;
+  }
+
+  .hero-actions {
+    justify-content: center !important;
+    align-items: center;
+    gap: 9px;
+    margin: 17px auto 0 !important;
+  }
+
+  .hero-actions .button {
+    min-height: 42px;
+    padding: 11px 13px;
+    font-size: 10px;
+  }
+
+  .hero-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 16px auto 0 !important;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .hero-3d-logo {
+    display: none !important;
+  }
+
+  .hero-stamp {
+    width: 72px;
+    height: 72px;
+    right: 15px;
+    bottom: 12px;
+  }
+
+  .hero-stamp strong {
+    font-size: 14px;
+  }
+
+  .hero-stamp span {
+    font-size: 5px;
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .hero-content {
+    padding: 32px 15px 92px !important;
+  }
+
+  .hero-copy h1 {
+    font-size: 35px !important;
+  }
+
+  .hero-actions .button {
+    padding: 10px 11px;
+    font-size: 9px;
+  }
+}
+
+
+/* ==========================================
+   MOBILE ONLY - AURA 3D HERO ANIMATION
+========================================== */
+
+@media (max-width: 767px) {
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 50px !important;
+  }
+
+  .hero-content {
+    padding-bottom: 175px !important;
+  }
+
+  .hero-3d-logo {
+    display: flex !important;
+    position: absolute;
+    top: auto !important;
+    bottom: 5px;
+    left: 50%;
+    right: auto !important;
+    width: 100px;
+    height: 100px;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(-50%);
+    animation: none !important;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .aura-logo-3d {
+    width: 78px !important;
+    height: 78px !important;
+    animation: mobileAuraFloat 4s ease-in-out infinite;
+  }
+
+  .electron-orbit {
+    animation: mobileOrbitSpin 8s linear infinite;
+  }
+
+  .orbit-two {
+    animation-direction: reverse;
+    animation-duration: 11s;
+  }
+
+  @keyframes mobileAuraFloat {
+    0%, 100% {
+      transform: translateY(0) rotateY(-5deg);
+    }
+
+    50% {
+      transform: translateY(-10px) rotateY(5deg);
+    }
+  }
+
+  @keyframes mobileOrbitSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Hide the separate breath stamp to avoid overlap */
+  .hero-stamp {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================
+   AURA ABOUT HERO - FINAL DESKTOP OVERRIDE
+   Bigger heading + Smaller presentation
+========================================== */
+
+@media (min-width: 1200px) {
+
+  .about-hero {
+    padding: 65px 0 !important;
+  }
+
+  .about-hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) !important;
+    align-items: center !important;
+    gap: 55px !important;
+  }
+
+  /* LEFT CONTENT */
+  .about-hero-content {
+    width: 100%;
+    max-width: 680px !important;
+  }
+
+  .about-hero-content h1 {
+    max-width: 680px !important;
+    font-size: clamp(64px, 5.2vw, 82px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -1.5px;
+    margin: 18px 0 22px !important;
+  }
+
+  .about-hero-content > p {
+    max-width: 500px !important;
+    font-size: 16px !important;
+    line-height: 1.85 !important;
+  }
+
+  .about-hero-button {
+    margin-top: 25px !important;
+  }
+
+  /* RIGHT PRESENTATION */
+  .about-presentation {
+    width: 100% !important;
+    max-width: 560px !important;
+    justify-self: end !important;
+  }
+
+  .presentation-screen {
+    width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+
+  .presentation-overlay {
+    padding: 28px !important;
+  }
+
+  .presentation-overlay h2 {
+    font-size: clamp(25px, 2.4vw, 34px) !important;
+  }
+
+  .presentation-controls {
+    right: 16px;
+    bottom: 16px;
+    gap: 10px;
+  }
+}
+
+/* TABLET */
+@media (min-width: 768px) and (max-width: 1199px) {
+
+  .about-hero-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px !important;
+  }
+
+  .about-hero-content h1 {
+    font-size: clamp(42px, 5vw, 62px) !important;
+  }
+
+  .about-presentation {
+    max-width: 100% !important;
+  }
+}
+
+/* MOBILE - KEEP EXISTING MOBILE DESIGN */
+@media (max-width: 767px) {
+
+  .about-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .about-hero-content h1 {
+    font-size: clamp(38px, 10vw, 48px) !important;
+  }
+
+  .about-presentation {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .presentation-screen {
+    aspect-ratio: 4 / 3 !important;
+  }
+}
+
+/* ABOUT - CENTER EYEBROW AND HEADING */
+
+.about-grid > div:last-child > .eyebrow,
+.about-grid > div:last-child h2 {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+}
+/* ABOUT - PEOPLE SECTION CENTER ALIGNMENT */
+
+.about-page .section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.about-page .section-heading .eyebrow,
+.about-page .section-heading h2,
+.about-page .section-heading + p {
+  text-align: center !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* ==============================================
+   AURA SERVICES PAGE - PREMIUM LUXURY SERVICE CARDS
+   Scoped only to Services Page
+============================================== */
+
+/* CARD GRID */
+.service-page .service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* MAIN CARD */
+.service-page .service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fffefa;
+  border: 1px solid rgba(24, 59, 53, 0.12);
+  border-radius: 9px;
+  box-shadow: 0 5px 18px rgba(24, 59, 53, 0.045);
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.service-page .service-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(181, 138, 80, 0.5);
+  box-shadow: 0 22px 45px rgba(24, 59, 53, 0.13);
+}
+
+/* IMAGE AREA */
+.service-page .service-image-wrap {
+  position: relative;
+  display: block;
+  height: 265px;
+  overflow: hidden;
+  background: #e8e9df;
+}
+
+.service-page .service-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 35, 30, 0.02) 45%,
+    rgba(12, 35, 30, 0.32) 100%
+  );
+  opacity: 0.65;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.service-page .service-card:hover .service-image-wrap::after {
+  opacity: 0.9;
+}
+
+.service-page .service-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.service-page .service-card:hover .service-image {
+  transform: scale(1.09);
+}
+
+/* FEATURED LABEL */
+.service-page .image-tag {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  z-index: 2;
+  padding: 9px 12px;
+  background: #f5eadb;
+  color: #79563d;
+  border: 1px solid rgba(181, 138, 80, 0.3);
+  border-radius: 3px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* CARD CONTENT */
+.service-page .service-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 24px 23px 22px;
+}
+
+/* CATEGORY + DURATION */
+.service-page .service-card-body > .eyebrow {
+  color: #9b795e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.25px;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+
+/* SERVICE NAME */
+.service-page .service-card h3 {
+  margin: 12px 0 10px;
+  color: #183b35;
+  font-family: var(--serif);
+  font-size: clamp(21px, 1.7vw, 25px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.service-page .service-card h3 a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.service-page .service-card h3 a:hover {
+  color: #b47b5c;
+}
+
+/* DESCRIPTION */
+.service-page .service-card p {
+  min-height: 55px;
+  margin: 0 0 20px;
+  color: #747d76;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* PRICE + EXPLORE */
+.service-page .service-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 17px 0 15px;
+  border-top: 1px solid #e9e5dc;
+}
+
+.service-page .service-card-bottom strong {
+  color: #183b35;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.service-page .service-card-bottom .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #9b7054;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.service-page .service-card-bottom .text-link:hover {
+  gap: 12px;
+}
+
+/* ADD TO BOOKING BUTTON */
+.service-page .service-add-button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 12px 15px;
+  border: 1px solid #183b35;
+  border-radius: 3px;
+  background: #183b35;
+  color: #fffaf2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.service-page .service-add-button:hover {
+  background: #b47b5c;
+  border-color: #b47b5c;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(180, 123, 92, 0.2);
+}
+
+.service-page .service-add-button.is-selected {
+  background: #f2e9dc;
+  border-color: #b58a50;
+  color: #183b35;
+}
+
+/* TABLET */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .service-page .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .service-page .service-image-wrap {
+    height: 235px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .service-page .service-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .service-page .service-card {
+    border-radius: 7px;
+  }
+
+  .service-page .service-image-wrap {
+    height: 235px;
+  }
+
+  .service-page .service-card-body {
+    padding: 20px;
+  }
+
+  .service-page .service-card h3 {
+    font-size: 23px;
+  }
+
+  .service-page .service-card p {
+    min-height: auto;
+    margin-bottom: 18px;
+  }
+
+  .service-page .service-add-button {
+    min-height: 46px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .service-page .service-card,
+  .service-page .service-image,
+  .service-page .service-add-button {
+    transition: none !important;
+  }
+}
+
+
+/* CONTACT PAGE - CENTERED HERO */
+.contact-page .page-hero {
+  text-align: center;
+}
+
+.contact-page .page-hero .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-page .page-hero .eyebrow {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-page .page-hero h1 {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-page .page-hero p {
+  text-align: center;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 767px) {
+  .contact-page .page-hero {
+    padding: 48px 0;
+  }
+
+  .contact-page .page-hero h1 {
+    font-size: clamp(42px, 11vw, 58px);
+  }
+
+  .contact-page .page-hero p {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+}
+
+/* =========================================
+   AURA - PREMIUM MY ACCOUNT DASHBOARD
+========================================= */
+
+.my-account-page {
+  background: #faf9f5;
+}
+
+.account-hero {
+  text-align: center;
+}
+
+.account-hero .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.account-hero h1 {
+  margin: 12px auto;
+}
+
+.account-hero p {
+  color: rgba(255,255,255,.8);
+  text-align: center;
+}
+
+/* DASHBOARD INTRO */
+
+.account-dashboard {
+  padding-top: 55px;
+  padding-bottom: 65px;
+}
+
+.account-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.account-welcome h2 {
+  margin: 9px 0;
+  color: #183b35;
+  font-family: var(--serif);
+  font-size: clamp(25px, 3vw, 36px);
+}
+
+.account-welcome p {
+  color: #7c817b;
+  font-size: 14px;
+}
+
+.account-welcome-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dfc5a8;
+  border-radius: 50%;
+  color: #b47b5c;
+  font-size: 28px;
+}
+
+/* MAIN GRID */
+
+.account-dashboard-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* PROFILE CARD */
+
+.account-profile-card {
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e9e5dc;
+  border-radius: 8px;
+  box-shadow: 0 12px 35px rgba(24,59,53,.055);
+  text-align: center;
+}
+
+.account-profile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.account-profile-label {
+  color: #9b795e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.account-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #547b61;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.account-status i {
+  width: 7px;
+  height: 7px;
+  background: #719d75;
+  border-radius: 50%;
+}
+
+.account-profile-avatar {
+  width: 78px;
+  height: 78px;
+  margin: 35px auto 17px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1eee4;
+  color: #183b35;
+  font-family: var(--serif);
+  font-size: 42px;
+}
+
+.account-profile-card h2 {
+  margin: 0 0 8px;
+  color: #183b35;
+  font-family: var(--serif);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.account-profile-email {
+  color: #828780;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.account-profile-divider {
+  height: 1px;
+  margin: 28px 0 18px;
+  background: #eae6de;
+}
+
+.account-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0ede7;
+  text-align: left;
+  font-size: 12px;
+}
+
+.account-info-row:last-child {
+  border-bottom: 0;
+}
+
+.account-info-row span {
+  color: #8b9089;
+}
+
+.account-info-row strong {
+  color: #183b35;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* QUICK ACTION CARDS */
+
+.account-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.account-action-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  flex: 1;
+  min-height: 130px;
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #e9e5dc;
+  border-radius: 7px;
+  text-decoration: none;
+  transition: transform .35s ease, box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.account-action-card:hover {
+  transform: translateY(-4px);
+  border-color: #c49a79;
+  box-shadow: 0 12px 28px rgba(24,59,53,.09);
+}
+
+.account-action-icon {
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #f3f0e7;
+  border-radius: 50%;
+  color: #183b35;
+  font-size: 25px;
+}
+
+.account-action-card .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #a17a5d;
+}
+
+.account-action-card h3 {
+  margin: 6px 0;
+  color: #183b35;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.account-action-card p {
+  margin: 0;
+  color: #858981;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.account-action-arrow {
+  margin-left: auto;
+  color: #b47b5c;
+  font-size: 22px;
+  transition: transform .3s ease;
+}
+
+.account-action-card:hover .account-action-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* BOTTOM NOTE */
+
+.account-bottom-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 35px;
+  padding: 20px;
+  border-top: 1px solid #e7e2d8;
+  color: #9b795e;
+}
+
+.account-bottom-note p {
+  color: #747d76;
+  font-size: 12px;
+}
+
+.account-bottom-note strong {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .account-dashboard {
+    padding-top: 35px;
+    padding-bottom: 40px;
+  }
+
+  .account-welcome {
+    margin-bottom: 22px;
+  }
+
+  .account-welcome-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+
+  .account-welcome p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .account-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .account-profile-card {
+    padding: 24px 18px;
+  }
+
+  .account-profile-avatar {
+    margin-top: 25px;
+  }
+
+  .account-action-card {
+    min-height: 115px;
+    padding: 17px;
+    gap: 13px;
+  }
+
+  .account-action-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 21px;
+  }
+
+  .account-action-card h3 {
+    font-size: 20px;
+  }
+
+  .account-action-card p {
+    font-size: 11px;
+  }
+
+  .account-bottom-note {
+    flex-wrap: wrap;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .account-bottom-note p {
+    width: 100%;
   }
 }

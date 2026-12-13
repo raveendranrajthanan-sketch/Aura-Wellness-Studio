@@ -23,7 +23,7 @@ function AuthShell({ title, eyebrow, children }) {
 
 export function CustomerLoginPage() {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -38,7 +38,7 @@ export function CustomerLoginPage() {
     setBusy(true);
     setError("");
 
-    const { error } = await signIn({ email, password });
+    const { error } = await signIn({ email });
 
     setBusy(false);
 
@@ -61,17 +61,6 @@ export function CustomerLoginPage() {
             onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
-          />
-        </label>
-
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            autoComplete="current-password"
           />
         </label>
 
@@ -104,7 +93,6 @@ export function CustomerLoginPage() {
 export function CustomerRegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
 
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -120,8 +108,7 @@ export function CustomerRegisterPage() {
 
     const { error } = await signUp({
       fullName: name,
-      email,
-      password
+      email
     });
 
     setBusy(false);
@@ -160,18 +147,6 @@ export function CustomerRegisterPage() {
           />
         </label>
 
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            minLength={8}
-            autoComplete="new-password"
-          />
-        </label>
-
         {error && (
           <p className="auth-error" role="alert">
             {error}
@@ -196,7 +171,7 @@ export function CustomerRegisterPage() {
 
 export function AdminLoginPage() {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+ 
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -209,7 +184,7 @@ export function AdminLoginPage() {
     setBusy(true);
     setError("");
 
-    const { data, error } = await signIn({ email, password });
+    const { data, error } = await signIn({ email });
 
     if (error) {
       setError(error.message);
@@ -239,17 +214,6 @@ export function AdminLoginPage() {
             onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="username"
-          />
-        </label>
-
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            autoComplete="current-password"
           />
         </label>
 

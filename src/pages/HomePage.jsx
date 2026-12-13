@@ -137,7 +137,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      
       <section className="closing-cta">
         <div className="container closing-inner">
 
@@ -214,7 +213,6 @@ export default function HomePage() {
 
       </div>
     </section>
-
     </>
   );
 }

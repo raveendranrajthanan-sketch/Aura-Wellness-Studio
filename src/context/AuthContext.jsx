@@ -10,40 +10,21 @@ const AuthContext = createContext(null);
 const USERS_KEY = "auraUsers";
 const SESSION_KEY = "auraCurrentUser";
 
-// Default Admin Credentials
-const ADMIN_EMAIL = "admin@gmail.com";
-const ADMIN_PASSWORD = "admin@123";
-
-// Get saved users and create default admin
 const getSavedUsers = () => {
   try {
     const users = JSON.parse(localStorage.getItem(USERS_KEY)) || [];
 
-    const adminExists = users.some(
-      (u) => u.email === ADMIN_EMAIL
-    );
+    // Remove previously stored passwords
+    const safeUsers = users.map(({ password, ...user }) => user);
 
-    if (!adminExists) {
-      users.push({
-        id: "AURA-ADMIN-001",
-        email: ADMIN_EMAIL,
-        password: ADMIN_PASSWORD,
-        user_metadata: {
-          full_name: "Aura Administrator"
-        },
-        role: "admin"
-      });
+    localStorage.setItem(USERS_KEY, JSON.stringify(safeUsers));
 
-      localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    }
-
-    return users;
+    return safeUsers;
   } catch {
     return [];
   }
 };
 
-// Get logged-in user
 const getCurrentUser = () => {
   try {
     return JSON.parse(localStorage.getItem(SESSION_KEY)) || null;
@@ -64,10 +45,9 @@ export function AuthProvider({ children }) {
       }
     : null;
 
-  // Register new customer
-  const signUp = async ({ fullName, email, password }) => {
+  // Demo customer registration
+  const signUp = async ({ fullName, email }) => {
     const users = getSavedUsers();
-
     const normalizedEmail = email.trim().toLowerCase();
 
     const existingUser = users.find(
@@ -83,7 +63,6 @@ export function AuthProvider({ children }) {
     const newUser = {
       id: `AURA-USER-${Date.now()}`,
       email: normalizedEmail,
-      password,
       user_metadata: {
         full_name: fullName.trim()
       },
@@ -95,38 +74,30 @@ export function AuthProvider({ children }) {
       JSON.stringify([...users, newUser])
     );
 
-    const loggedInUser = {
-      id: newUser.id,
-      email: newUser.email,
-      user_metadata: newUser.user_metadata,
-      role: newUser.role
-    };
-
     localStorage.setItem(
       SESSION_KEY,
-      JSON.stringify(loggedInUser)
+      JSON.stringify(newUser)
     );
 
-    setUser(loggedInUser);
+    setUser(newUser);
 
-    return { data: loggedInUser, error: null };
+    return { data: newUser, error: null };
   };
 
-  // Login customer or admin
-  const signIn = async ({ email, password }) => {
+  // Demo login: email lookup only, no password authentication
+  const signIn = async ({ email }) => {
     const users = getSavedUsers();
-
     const normalizedEmail = email.trim().toLowerCase();
 
     const existingUser = users.find(
-      (u) =>
-        u.email === normalizedEmail &&
-        u.password === password
+      (u) => u.email === normalizedEmail
     );
 
     if (!existingUser) {
       return {
-        error: { message: "Invalid email or password." }
+        error: {
+          message: "Account not found. Please register first."
+        }
       };
     }
 

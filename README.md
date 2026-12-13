@@ -66,4 +66,12 @@ This project was generated with AI assistance as a starter implementation. Revie
 - Business details and service content: fictional demonstration content.
 - GitHub repository: add your repository URL.
 - Live website: add your deployed URL.
-\n## Customer accounts and service selection\n\nService cards support Add to Booking. The selected services are held in sessionStorage and passed into the booking flow. Customer login, registration, profile menu, My Bookings, and admin access use Supabase. Follow [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) and run [supabase/schema.sql](./supabase/schema.sql) before testing these features.\n
+\n
+## Customer accounts and service selection
+
+- Service cards support Add to Booking.
+- Selected services are stored in sessionStorage and passed into the booking flow.
+- Customer registration, login, profile management and admin access use a LocalStorage-based demonstration authentication system.
+- Booking and customer data are stored in the current browser's LocalStorage.
+- Authentication is for demonstration purposes only and is not suitable for production use.
+- No real passwords or sensitive personal information should be entered.

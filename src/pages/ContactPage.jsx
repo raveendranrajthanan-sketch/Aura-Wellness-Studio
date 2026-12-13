@@ -41,7 +41,7 @@ export default function ContactPage() {
   };
 
   return (
-    <main>
+    <main className="contact-page">
       <section className="page-hero compact">
         <div className="container">
           <span className="eyebrow light-eyebrow">

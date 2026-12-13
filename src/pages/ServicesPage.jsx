@@ -42,20 +42,26 @@ export default function ServicesPage() {
   };
 
   return (
-    <main>
-      <section className="page-hero compact">
-        <div className="container">
+    <main className="service-page"> 
+
+    <section className="page-hero compact services-hero">
+      <div className="container services-hero-grid">
+        <div className="services-hero-content">
           <span className="eyebrow light-eyebrow">
             THE TREATMENT MENU
           </span>
+
           <h1>
             Find your <em>feel-good ritual.</em>
           </h1>
+
           <p>
             Thoughtfully selected treatments for skin, body, hair and wellbeing.
           </p>
         </div>
-      </section>
+      </div>
+    </section>
+
 
       <section className="section-pad">
         <div className="container">
